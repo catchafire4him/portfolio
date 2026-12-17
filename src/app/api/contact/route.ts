@@ -1,6 +1,11 @@
 import { contactSchema } from "@/lib/contact";
 import { site } from "@/content/site";
 
+const env = (value: string | undefined) => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+};
+
 const MAX_BODY_BYTES = 16 * 1024;
 const MIN_FILL_MS = 3_000;
 const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
@@ -75,9 +80,10 @@ export async function POST(request: Request) {
   if (data.website || age < MIN_FILL_MS) return json({ ok: true });
   if (age > MAX_FORM_AGE_MS) return json({ error: "This form expired. Please reload." }, 400);
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO ?? site.email;
+  const apiKey = env(process.env.RESEND_API_KEY);
+  const to = env(process.env.CONTACT_TO) ?? env(process.env.CONTACT_TO_EMAIL) ?? site.email;
   if (!apiKey || !to) return json({ error: "The form isn't set up yet." }, 503);
+  const from = env(process.env.CONTACT_FROM) ?? "Chaos AI Systems <aaron@chaosaisystems.com>";
 
   // Plain text only: nothing the visitor typed is ever interpreted as HTML.
   const text = [
@@ -96,10 +102,10 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM ?? "Portfolio <onboarding@resend.dev>",
+        from,
         to: [to],
         reply_to: data.email,
-        subject: `Portfolio inquiry: ${data.projectType} from ${data.name}`,
+        subject: `Chaos AI Systems inquiry: ${data.projectType} from ${data.name}`,
         text,
       }),
       signal: AbortSignal.timeout(8_000),
