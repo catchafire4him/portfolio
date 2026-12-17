@@ -50,41 +50,22 @@ export const site = {
   ],
 } as const;
 
-export const services = [
-  {
-    title: "Business web apps",
-    body: "Estimating, scheduling, invoicing, customer portals. Built around how your team actually works.",
-  },
-  {
-    title: "AI features",
-    body: "Document reading, voice, assistants and automation added to the tools you already use.",
-  },
-  {
-    title: "Websites",
-    body: "Fast sites for small businesses that load instantly and are easy to update.",
-  },
-  {
-    title: "Mobile apps",
-    body: "iOS and Android apps from the same codebase as your web app.",
-  },
-] as const;
-
 export const strengths = [
   {
-    title: "I ship whole products",
-    body: "Design, back end, web, mobile and deployment, all by one person. AiProConstruct runs a real contracting business on web, iOS and Android from a single codebase.",
+    title: "Show up in person first",
+    body: "Visit your office or shop in Murrieta or Temecula to observe how leads, quotes, schedules, and paperwork actually move before writing a single line of code.",
   },
   {
-    title: "I make AI do real work",
-    body: "Reading blueprint sets, taking dictation that usually lands in under a second, hosting a party game out loud. Each has a person in the loop where it matters, or a fallback for when the AI is slow.",
+    title: "AI with human review",
+    body: "Blueprint takeoffs, voice dictation, and document tools built with clear confidence labels, approval steps, and fallbacks when AI is slow.",
   },
   {
-    title: "I build around how the business runs",
-    body: "Estimates become jobs, jobs become invoices, and invoices get paid online. The software follows the work instead of making the team learn a new process.",
+    title: "Software around how you already work",
+    body: "Estimates become jobs, jobs become invoices, and invoices get paid online—the tools fit your team instead of forcing a new process.",
   },
   {
-    title: "I keep improving it after launch",
-    body: "The Assembly's member platform grew across three phases from April to August 2026: applications, payments, a member directory and a marketplace.",
+    title: "One partner from audit to launch",
+    body: "Strategy, engineering, web, mobile, and post-launch iterations handled directly by Aaron Tingler, with zero handoff layers.",
   },
 ] as const;
 

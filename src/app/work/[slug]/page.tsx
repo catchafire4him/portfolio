@@ -114,6 +114,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       {study ? (
         <div className="mt-24 flex flex-col gap-24">
+          {study.businessTakeaway ? (
+            <Reveal as="section" className="grid gap-6 lg:grid-cols-12">
+              <Label>Business takeaway</Label>
+              <p className="border-line bg-surface/60 text-fg/95 rounded-2xl border p-6 text-lg leading-relaxed lg:col-span-8">
+                {study.businessTakeaway}
+              </p>
+            </Reveal>
+          ) : null}
+
           <Reveal as="section" className="grid gap-6 lg:grid-cols-12">
             <Label>The problem</Label>
             <p className="text-2xl leading-snug tracking-[-0.01em] md:text-[28px] lg:col-span-8">
@@ -191,9 +200,24 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <p className="text-subtle mt-10 font-mono text-sm">Full case study coming soon.</p>
       )}
 
+      <div className="border-line bg-surface/50 mt-24 flex flex-col items-start justify-between gap-5 rounded-3xl border p-7 sm:flex-row sm:items-center md:p-9">
+        <div className="flex flex-col gap-1.5">
+          <span className="text-accent font-mono text-xs uppercase">Apply this to your team</span>
+          <p className="text-lg font-medium tracking-tight md:text-xl">
+            Need a similar workflow or tool for your business?
+          </p>
+        </div>
+        <Link
+          href="/contact"
+          className="bg-fg text-bg flex h-11 shrink-0 items-center rounded-full px-6 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03]"
+        >
+          Discuss a similar system
+        </Link>
+      </div>
+
       <Link
         href={`/work/${next.slug}`}
-        className="group border-line bg-surface hover:border-line-strong mt-32 flex items-center justify-between gap-6 rounded-3xl border p-8 transition-colors md:p-11"
+        className="group border-line bg-surface hover:border-line-strong mt-8 flex items-center justify-between gap-6 rounded-3xl border p-8 transition-colors md:p-11"
       >
         <span className="flex flex-col gap-2.5">
           <span className="text-subtle font-mono text-[13px]">NEXT PROJECT</span>

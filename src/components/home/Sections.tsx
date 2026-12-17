@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { featuredProjects, moreWork, type FeaturedProject } from "@/content/projects";
-import { services, stats, strengths, site } from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
-import { ProjectCard } from "./ProjectCard";
+import { ArrowRight } from "@/components/ui/icons";
+import { featuredProjects, moreWork, type FeaturedProject } from "@/content/projects";
+import { auditProcess, serviceOfferings } from "@/content/services";
+import { site, stats, strengths } from "@/content/site";
+import { verifiedTestimonials } from "@/content/testimonials";
 import { ContactForm } from "./ContactForm";
+import { ProjectCard } from "./ProjectCard";
 import { ProjectCover } from "./ProjectCover";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <span className="text-accent text-sm font-medium">{children}</span>;
+  return (
+    <span className="text-accent font-mono text-xs tracking-[0.1em] uppercase">{children}</span>
+  );
 }
 
 const spanClass: Record<FeaturedProject["span"], string> = {
@@ -19,16 +24,81 @@ const spanClass: Record<FeaturedProject["span"], string> = {
 
 const container = "mx-auto max-w-[1312px] px-4 sm:px-8";
 
+export function ServicesSection() {
+  return (
+    <section id="services" className={`${container} scroll-mt-24 pt-24 pb-10 md:pt-32`}>
+      <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-3.5">
+          <Eyebrow>How we help</Eyebrow>
+          <h2 className="text-4xl leading-none font-semibold tracking-[-0.035em] md:text-[56px]">
+            Practical AI and automation without enterprise bloat.
+          </h2>
+        </div>
+        <Link
+          href="/services"
+          className="link-u text-accent shrink-0 self-start text-sm md:self-auto"
+        >
+          Explore all services →
+        </Link>
+      </Reveal>
+
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {serviceOfferings.map((service, i) => (
+          <Reveal
+            key={service.slug}
+            delay={(i % 3) * 0.08}
+            className="border-line hover:border-line-strong flex min-h-[250px] flex-col justify-between gap-5 rounded-[20px] border p-7 transition-colors duration-300"
+          >
+            <div className="flex flex-col gap-3">
+              <span className="text-subtle font-mono text-xs">{service.index}</span>
+              <h3 className="text-[21px] font-semibold tracking-tight">{service.title}</h3>
+              <p className="text-muted text-[15px] leading-relaxed">{service.summary}</p>
+            </div>
+            <span className="text-subtle border-line border-t pt-4 font-mono text-xs">
+              {service.timeline}
+            </span>
+          </Reveal>
+        ))}
+
+        <Reveal delay={0.16}>
+          <Link
+            href="/services"
+            className="group border-line bg-surface/50 hover:border-accent flex h-full min-h-[250px] flex-col justify-between gap-5 rounded-[20px] border p-7 transition-colors duration-300"
+          >
+            <div className="flex flex-col gap-3">
+              <span className="text-accent font-mono text-xs uppercase">Full breakdown</span>
+              <h3 className="text-[21px] font-semibold tracking-tight">
+                Compare full scope &amp; deliverables
+              </h3>
+              <p className="text-muted text-[15px] leading-relaxed">
+                See what each engagement covers, typical timelines, and how an in-person Murrieta or
+                Temecula walkthrough works.
+              </p>
+            </div>
+            <span className="text-accent flex items-center gap-2 text-sm font-semibold">
+              View service details
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export function WorkSection() {
   return (
     <section id="work" className={`${container} scroll-mt-24 pt-24 pb-10 md:pt-32`}>
       <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3.5">
-          <Eyebrow>Selected work</Eyebrow>
+          <Eyebrow>Proof, not promises</Eyebrow>
           <h2 className="text-4xl leading-none font-semibold tracking-[-0.035em] md:text-[56px]">
-            Things I&apos;ve built and shipped.
+            Real systems running real operations.
           </h2>
         </div>
+        <Link href="/work" className="link-u text-accent shrink-0 self-start text-sm md:self-auto">
+          All case studies →
+        </Link>
       </Reveal>
 
       <div className="grid grid-cols-12 gap-5">
@@ -65,40 +135,30 @@ export function WorkSection() {
   );
 }
 
-export function ServicesSection() {
+export function ProcessSection() {
   return (
-    <section id="services" className={`${container} scroll-mt-24 pt-24 pb-10 md:pt-32`}>
+    <section id="how-we-work" className={`${container} scroll-mt-24 pt-24 md:pt-32`}>
       <Reveal className="mb-12 flex flex-col gap-3.5">
-        <Eyebrow>What I build</Eyebrow>
+        <Eyebrow>How we work</Eyebrow>
         <h2 className="text-4xl leading-none font-semibold tracking-[-0.035em] md:text-[56px]">
-          Software that runs a real business.
+          In-person first. Built to stay dependable.
         </h2>
       </Reveal>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((service, i) => (
+
+      <div className="mb-16 grid gap-5 md:grid-cols-3">
+        {auditProcess.map((step, i) => (
           <Reveal
-            key={service.title}
+            key={step.index}
             delay={i * 0.08}
-            className="border-line hover:border-line-strong flex min-h-[240px] flex-col gap-3.5 rounded-[20px] border p-7 transition-colors duration-300"
+            className="border-line bg-surface/40 flex flex-col gap-3 rounded-2xl border p-7"
           >
-            <h3 className="text-[21px] font-semibold tracking-tight">{service.title}</h3>
-            <p className="text-muted text-[15px] leading-relaxed">{service.body}</p>
+            <span className="text-accent font-mono text-xs">{step.index}</span>
+            <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
+            <p className="text-muted text-[15px] leading-relaxed">{step.body}</p>
           </Reveal>
         ))}
       </div>
-    </section>
-  );
-}
 
-export function StrengthsSection() {
-  return (
-    <section id="how-i-work" className={`${container} scroll-mt-24 pt-24 md:pt-32`}>
-      <Reveal className="mb-12 flex flex-col gap-3.5">
-        <Eyebrow>How I work</Eyebrow>
-        <h2 className="text-4xl leading-none font-semibold tracking-[-0.035em] md:text-[56px]">
-          One developer, start to finish.
-        </h2>
-      </Reveal>
       <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         {strengths.map((item, i) => (
           <Reveal key={item.title} delay={(i % 2) * 0.08} className="border-line border-t pt-6">
@@ -107,6 +167,7 @@ export function StrengthsSection() {
           </Reveal>
         ))}
       </div>
+
       <Reveal className="mt-20 grid gap-10 sm:grid-cols-3">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col gap-2">
@@ -124,31 +185,108 @@ export function StrengthsSection() {
   );
 }
 
+export function ServiceAreaSection() {
+  return (
+    <section id="service-area" className={`${container} scroll-mt-24 pt-24 md:pt-28`}>
+      <Reveal className="border-line bg-surface/50 flex flex-col gap-8 rounded-3xl border p-8 md:p-11 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex max-w-[680px] flex-col gap-4">
+          <Eyebrow>Local Service-Area Business</Eyebrow>
+          <h2 className="text-3xl leading-tight font-semibold tracking-[-0.03em] md:text-4xl">
+            On-site walkthroughs across Southwest Riverside County.
+          </h2>
+          <p className="text-muted text-[15px] leading-relaxed sm:text-base">
+            Available for in-person workflow visits at offices, shops, and clinics across Murrieta
+            and Temecula—with virtual follow-ups whenever your schedule prefers.{" "}
+            {site.hours.display}.
+          </p>
+          <ul className="flex flex-wrap gap-2 pt-1">
+            {site.serviceArea.map((area) => (
+              <li
+                key={area}
+                className="border-line text-fg rounded-full border px-3 py-1 font-mono text-xs"
+              >
+                {area}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Link href="/about" className="link-u text-accent shrink-0 self-start text-sm lg:self-end">
+          About Aaron &amp; {site.name} →
+        </Link>
+      </Reveal>
+    </section>
+  );
+}
+
+export function TestimonialsSection() {
+  if (verifiedTestimonials.length === 0) return null;
+
+  return (
+    <section className={`${container} pt-24 md:pt-28`}>
+      <Reveal className="mb-10 flex flex-col gap-3.5">
+        <Eyebrow>Client feedback</Eyebrow>
+        <h2 className="text-3xl leading-none font-semibold tracking-[-0.035em] md:text-5xl">
+          From local business owners.
+        </h2>
+      </Reveal>
+      <div className="grid gap-5 md:grid-cols-2">
+        {verifiedTestimonials.map((item) => (
+          <Reveal
+            key={`${item.author}-${item.business}`}
+            className="border-line bg-surface flex flex-col justify-between gap-6 rounded-2xl border p-7"
+          >
+            <p className="text-fg text-base leading-relaxed">&ldquo;{item.quote}&rdquo;</p>
+            <footer className="text-muted text-sm">
+              <span className="text-fg font-medium">{item.author}</span> · {item.role},{" "}
+              {item.business} ({item.city})
+            </footer>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ContactSection() {
+  const telHref = site.phone ? `tel:${site.phone.replace(/[^+\d]/g, "")}` : null;
+
   return (
     <section id="contact" className={`${container} scroll-mt-24 py-32 md:py-40`}>
       <Reveal className="flex flex-col items-center gap-7 text-center">
-        <Eyebrow>Contact</Eyebrow>
+        <Eyebrow>Book a walkthrough</Eyebrow>
         <h2 className="text-5xl leading-none font-semibold tracking-[-0.045em] md:text-[88px]">
-          Have something to <span className="text-accent">build?</span>
+          Ready to save hours every <span className="text-accent">week?</span>
         </h2>
-        <p className="text-muted max-w-[560px] text-lg leading-relaxed">
-          Tell me what you&apos;re working on. You&apos;ll hear back within one business day.
+        <p className="text-muted max-w-[580px] text-lg leading-relaxed">
+          Tell me where your team is losing time. You&apos;ll hear back within one business day.
         </p>
         <div className="mt-4 w-full max-w-[760px]">
           <ContactForm email={site.email} />
         </div>
-        <p className="text-subtle text-sm">
-          Prefer email?{" "}
+        <p className="text-subtle flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm">
           {site.email ? (
-            <a href={`mailto:${site.email}`} className="link-u text-fg">
-              {site.email}
-            </a>
+            <>
+              <a href={`mailto:${site.email}`} className="link-u text-fg">
+                {site.email}
+              </a>
+              <span>·</span>
+            </>
           ) : null}
-          {site.email ? " · " : null}
-          <Link href={site.github} rel="noopener noreferrer" className="link-u text-fg">
-            GitHub
+          {site.phone && telHref ? (
+            <>
+              <a href={telHref} className="link-u text-fg">
+                {site.phone}
+              </a>
+              <span>·</span>
+            </>
+          ) : null}
+          <Link href="/contact" className="link-u text-fg">
+            Full contact details
           </Link>
+          <span>·</span>
+          <a href={site.github} rel="noopener noreferrer" className="link-u text-fg">
+            GitHub
+          </a>
         </p>
       </Reveal>
     </section>

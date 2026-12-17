@@ -16,6 +16,7 @@ export type CaseStudy = {
   slug: string;
   facts: { label: string; value: string }[];
   intro: string;
+  businessTakeaway?: string;
   hero: Shot;
   problem: string;
   built: Section[];
@@ -55,6 +56,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     intro:
       "The software an electrical contracting business runs on, built from scratch for my family's company. Estimates, jobs, invoices, scheduling, inventory and AI blueprint takeoffs, on the web and on iOS and Android.",
+    businessTakeaway:
+      "Proof that custom software and AI drafting can replace disconnected spreadsheets for a real trade company—turning customer requests into approved estimates, scheduled jobs, and online payments without forcing the crew into clunky off-the-shelf workflows.",
     hero: desktop(
       "/work/aiproconstruct/estimate.webp",
       "An approved AiProConstruct estimate with labor, material, tax and total",
@@ -128,6 +131,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     intro:
       "Upload an electrical plan set and get every fixture, receptacle and panel counted, grouped into scopes, priced and turned into a bid. A person reviews every count.",
+    businessTakeaway:
+      "Demonstrates how AI belongs inside high-stakes business math: let the model do the slow first-pass counting across dozens of PDF sheets, keep every AI number clearly labeled, and give an estimator final approval before anything hits a customer bid.",
     hero: desktop(
       "/work/ai-takeoff/sheets.webp",
       "A takeoff in progress: detected symbols marked on the power plan, with counts by type",
@@ -187,6 +192,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     intro:
       "An application-only membership platform for leaders across health, fitness and longevity. I built the member experience behind the public site: applying, paying, finding each other and doing deals.",
+    businessTakeaway:
+      "Shows what long-term delivery for an active client looks like: shipping multi-step intake, Stripe payments, admin consoles, and private directories across multiple phases while fixing edge-case billing and security issues in production.",
     hero: desktop(
       "/work/the-assembly/home.webp",
       "The Assembly public home page announcing its flagship gathering",
@@ -320,6 +327,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     intro:
       "A Windows tray app for talking instead of typing. Hold a key, speak, let go, and the text lands in whatever app you were in.",
+    businessTakeaway:
+      "Built for busy owners and field teams who prefer talking over typing: custom terminology ensures industry names spell right, automatic fallbacks prevent dead hangs when a live API stalls, and API keys stay locked in Windows Credential Manager.",
     hero: {
       src: "/work/geminiflow/dictation.webp",
       alt: "GeminiFlow dictation history with the time each transcription took",

@@ -39,7 +39,7 @@ const ci = [
 const tradeoffs = [
   {
     title: "Per-request rendering",
-    body: "A nonce has to be new on every request, so pages render per request instead of being served as static files. At portfolio traffic that costs nothing noticeable, and it means no inline script runs without permission.",
+    body: "A nonce has to be new on every request, so pages render per request instead of being served as static files. At small-business site traffic that costs nothing noticeable, and it means no inline script runs without permission.",
   },
   {
     title: "Inline style attributes",
@@ -47,7 +47,7 @@ const tradeoffs = [
   },
   {
     title: "Not on the HSTS preload list yet",
-    body: "The header carries the preload directive, but the list only accepts registrable domains. This site is on a vercel.app subdomain until it has its own domain.",
+    body: "The header carries the preload directive so chaosaisystems.com is ready for HSTS preload submission once production HTTPS and redirects are verified.",
   },
   {
     title: "A simple rate limit",
@@ -204,7 +204,7 @@ export default async function ColophonPage() {
           <ul className="flex flex-col gap-3 lg:col-span-8">
             {[
               "The form posts JSON to one route. Requests from any other origin, or with another content type, are refused before anything is read.",
-              "The same validation schema runs in the browser and on the server. The server's check is the one that counts: length limits on every field, a real email address, a fixed list of project types, and no control characters in single-line fields, so nobody can inject email headers.",
+              "The same validation schema runs in the browser and on the server. The server's check is the one that counts: length limits on every field, a real email address, an optional phone number, a fixed list of inquiry types, and no control characters in single-line fields, so nobody can inject email headers.",
               "Bodies over 16 KB are rejected. Each IP gets five attempts per ten minutes.",
               "A hidden honeypot field and a minimum fill time catch simple bots. They get a normal-looking success, so they learn nothing, and nothing is sent.",
               "The message goes out as plain-text email through Resend's API, called with fetch (no SDK). Nothing is stored on this site, and the visitor's message is never written to the logs.",
