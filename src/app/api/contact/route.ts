@@ -89,8 +89,9 @@ export async function POST(request: Request) {
   const text = [
     `Name: ${data.name}`,
     `Email: ${data.email}`,
+    `Phone: ${data.phone || "-"}`,
     `Company: ${data.company || "-"}`,
-    `Project: ${data.projectType}`,
+    `Inquiry: ${data.projectType}`,
     "",
     data.message,
     "",

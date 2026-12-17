@@ -7,10 +7,11 @@ import { z } from "zod";
 const singleLine = /^[^\p{Cc}]*$/u;
 
 export const projectTypes = [
-  "Business web app",
-  "AI feature",
-  "Website",
-  "Mobile app",
+  "In-person AI workflow audit",
+  "Automate repetitive tasks",
+  "AI assistant / document or voice tool",
+  "Custom web or mobile app",
+  "Business website",
   "Something else",
 ] as const;
 
@@ -22,6 +23,13 @@ export const contactSchema = z.object({
     .max(100, "That name is too long.")
     .regex(singleLine, "Please use plain text."),
   email: z.email("That email address doesn't look right.").max(254),
+  phone: z
+    .string()
+    .trim()
+    .max(30, "That phone number is too long.")
+    .regex(/^[0-9+().\s-]*$/, "Please enter a valid phone number.")
+    .optional()
+    .default(""),
   company: z
     .string()
     .trim()

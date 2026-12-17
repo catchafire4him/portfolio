@@ -69,8 +69,8 @@ export default function PrivacyPage() {
           <div className="text-muted flex flex-col gap-4 leading-relaxed lg:col-span-8">
             <p>
               When you submit the contact form, the information you type (name, email, optional
-              company, inquiry type, and message) is validated and sent directly to our inbox as a
-              plain-text email through Resend.
+              phone number and company, inquiry type, and message) is validated and sent directly to
+              our inbox as a plain-text email through Resend.
             </p>
             <p>
               Inquiries are used solely to reply to your request and discuss potential work. We do
