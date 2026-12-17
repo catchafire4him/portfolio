@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { site } from "@/content/site";
 
 const links = [
@@ -28,11 +29,8 @@ export function Header() {
       className="border-line bg-bg/70 sticky top-0 z-40 border-b backdrop-blur-xl"
     >
       <div className="mx-auto flex h-[72px] max-w-[1312px] items-center justify-between px-4 sm:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label={`${site.name}, home`}>
-          <span className="bg-accent text-accent-ink flex size-[34px] items-center justify-center rounded-[9px] text-sm font-bold tracking-tight">
-            {site.initials}
-          </span>
-          <span className="font-semibold tracking-tight">{site.name}</span>
+        <Link href="/" className="flex items-center" aria-label={`${site.name}, home`}>
+          <BrandMark variant="horizontal" size={34} />
         </Link>
 
         <nav aria-label="Primary" className="text-muted hidden gap-9 text-sm md:flex">

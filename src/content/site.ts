@@ -1,12 +1,40 @@
+const env = (value: string | undefined) => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+};
+
 export const site = {
-  name: "Aaron Tingler",
-  initials: "AT",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aarontingler.vercel.app",
-  title: "Aaron Tingler, Software Developer",
+  name: "Chaos AI Systems",
+  legalName: "Chaos AI Systems",
+  wordmarkPrimary: "CHAOS",
+  wordmarkSecondary: "AI SYSTEMS",
+  founder: "Aaron Tingler",
+  initials: "C",
+  url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://chaosaisystems.com").replace(/\/+$/, ""),
+  title: "Chaos AI Systems — Local AI Consulting for Murrieta & Temecula",
+  tagline: "Local AI Consulting · Murrieta & Temecula, CA",
   description:
-    "Custom web apps, AI features and mobile apps for small businesses. Designed, built and deployed by one developer.",
-  // Set NEXT_PUBLIC_CONTACT_EMAIL once the domain mailbox exists.
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
+    "Practical AI consulting, workflow automation, and custom business software for small businesses in Murrieta, Temecula, and Southwest Riverside County, CA.",
+  location: "Murrieta & Temecula, CA",
+  region: "Southwest Riverside County, CA",
+  serviceArea: [
+    "Murrieta, CA",
+    "Temecula, CA",
+    "Menifee, CA",
+    "Wildomar, CA",
+    "Lake Elsinore, CA",
+    "Southwest Riverside County, CA",
+  ],
+  serviceCities: ["Murrieta", "Temecula", "Menifee", "Wildomar", "Lake Elsinore"],
+  hours: {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "16:30",
+    display: "Mon–Fri, 9:00 AM–4:30 PM",
+  },
+  // Public business contact details (set in Vercel / .env.local when ready).
+  email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE),
   github: "https://github.com/catchafire4him",
   stack: [
     "TypeScript",

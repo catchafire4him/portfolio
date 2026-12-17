@@ -1,14 +1,14 @@
 import { ogSize, renderOgCard } from "@/lib/og";
 import { site } from "@/content/site";
 
-export const alt = `${site.name}, software developer`;
+export const alt = `${site.name} — Local AI Consulting for Murrieta & Temecula`;
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
   return renderOgCard({
-    eyebrow: "Software developer · AI-first · Independent",
-    title: "I build production software, from idea to shipped.",
+    eyebrow: site.tagline,
+    title: "Practical AI systems for local businesses.",
     body: site.description,
   });
 }

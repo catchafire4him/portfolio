@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 const REPO = "https://github.com/catchafire4him/portfolio";
-const SITE = "https://aarontingler.vercel.app";
+const SITE = site.url;
 
 const ci = [
   { step: "Formatting", detail: "Prettier check" },
