@@ -61,7 +61,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <article className="mx-auto flex max-w-[1312px] flex-col px-4 pt-16 pb-24 sm:px-8 md:pt-24">
-      <Link href="/#work" className="link-u text-muted hover:text-fg mb-12 self-start text-sm">
+      <Link href="/work" className="link-u text-muted hover:text-fg mb-12 self-start text-sm">
         ← All work
       </Link>
 
