@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto flex max-w-[1312px] flex-col gap-8 px-4 pt-20 pb-28 sm:px-8 md:pt-32 md:pb-40">
+      <div className="relative mx-auto flex max-w-[1312px] flex-col gap-8 px-4 pt-16 pb-16 sm:px-8 md:pt-28 md:pb-24">
         <p
           style={step(0)}
           className="rise text-accent font-mono text-xs tracking-[0.1em] uppercase sm:text-sm"
@@ -62,7 +62,7 @@ export function Hero() {
       <div className="relative mx-auto max-w-[1312px] px-4 sm:px-8">
         <ul
           aria-label="Service area"
-          className="border-line text-subtle flex flex-wrap justify-between gap-x-6 gap-y-2 border-t pt-5 pb-10 font-mono text-xs"
+          className="border-line text-subtle flex flex-wrap justify-between gap-x-6 gap-y-2 border-t pt-5 pb-6 font-mono text-xs"
         >
           {coverageStrip.map((item) => (
             <li key={item}>{item}</li>

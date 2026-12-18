@@ -31,7 +31,7 @@ export function ProjectCover({ project }: { project: FeaturedProject }) {
         alt={cover.alt}
         fill
         sizes="(min-width: 1024px) 60vw, 100vw"
-        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="object-cover object-top-left transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
     </div>
   );

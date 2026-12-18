@@ -30,7 +30,7 @@ export const site = {
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "09:00",
     closes: "16:30",
-    display: "Mon–Fri, 9:00 AM–4:30 PM",
+    display: "Mon–Fri, 9:00\u00A0AM–4:30\u00A0PM",
   },
   // Public business contact details (set in Vercel / .env.local when ready).
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),

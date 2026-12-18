@@ -32,7 +32,7 @@ const container = "mx-auto max-w-[1312px] px-4 sm:px-8";
 
 export function ServicesSection() {
   return (
-    <section id="services" className={`${container} scroll-mt-24 pt-24 pb-10 md:pt-32`}>
+    <section id="services" className={`${container} scroll-mt-24 pt-14 pb-10 md:pt-20`}>
       <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3.5">
           <Eyebrow>Services &amp; pricing</Eyebrow>
@@ -228,11 +228,11 @@ export function ServiceAreaSection() {
             and Temecula—with virtual follow-ups whenever your schedule prefers.{" "}
             {site.hours.display}.
           </p>
-          <ul className="flex flex-wrap gap-2 pt-1">
+          <ul className="flex flex-wrap gap-1.5 pt-1">
             {site.serviceArea.map((area) => (
               <li
                 key={area}
-                className="border-line text-fg rounded-full border px-3 py-1 font-mono text-xs"
+                className="border-line text-fg rounded-full border px-2.5 py-1 font-mono text-xs whitespace-nowrap"
               >
                 {area}
               </li>

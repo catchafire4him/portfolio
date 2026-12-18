@@ -93,7 +93,7 @@ export const serviceOfferings: readonly ServiceOffering[] = [
     index: "03",
     title: "Unblock & Build",
     price: "Starting at $1,500",
-    priceNote: "Existing AI / no-code app · or scoped sprint / advisory block",
+    priceNote: "Existing AI or no-code app · scoped sprint or advisory",
     summary:
       "Stepping into your existing Lovable, Replit, Bolt, or Cursor project to advise on architecture and push it across the finish line.",
     description:

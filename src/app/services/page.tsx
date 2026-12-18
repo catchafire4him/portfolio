@@ -96,7 +96,9 @@ export default function ServicesPage() {
                   {service.format}
                 </span>
               </div>
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{service.title}</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+                {service.title}
+              </h2>
               <div className="border-line bg-bg/60 flex flex-col gap-1 rounded-2xl border px-4 py-3.5">
                 <span className="text-accent text-xl font-semibold tracking-tight sm:text-2xl">
                   {service.price}
@@ -115,7 +117,7 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+            <div className="grid items-start gap-6 sm:grid-cols-2 lg:col-span-7">
               <div className="border-line bg-bg/50 flex flex-col gap-3 rounded-2xl border p-6">
                 <h3 className="text-subtle font-mono text-xs uppercase">Best for</h3>
                 <ul className="flex flex-col gap-3">

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { contactSchema, projectTypes } from "@/lib/contact";
-import { ArrowRight, Check } from "@/components/ui/icons";
+import { ArrowRight, Check, ChevronDown } from "@/components/ui/icons";
 
 type Status =
   { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
@@ -159,19 +159,22 @@ export function ContactForm({ email }: { email: string | null }) {
         <label htmlFor="projectType" className="text-sm font-medium">
           How can we help?
         </label>
-        <select
-          id="projectType"
-          name="projectType"
-          defaultValue={projectTypes[0]}
-          className={field}
-          {...describe("projectType")}
-        >
-          {projectTypes.map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            id="projectType"
+            name="projectType"
+            defaultValue={projectTypes[0]}
+            className={`${field} appearance-none pr-11`}
+            {...describe("projectType")}
+          >
+            {projectTypes.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="text-subtle pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2" />
+        </div>
         {error("projectType")}
       </div>
 

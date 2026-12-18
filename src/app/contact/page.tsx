@@ -41,15 +41,31 @@ export default function ContactPage() {
         </p>
       </header>
 
-      <div className="mt-14 grid items-start gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className="mt-14 grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="flex flex-col gap-5 lg:col-span-7">
           <ContactForm email={site.email} />
+          <div className="border-line bg-surface/40 grid gap-5 rounded-3xl border p-6 sm:grid-cols-2 sm:p-7">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-accent font-mono text-xs uppercase">Fixed quotes</span>
+              <p className="text-muted text-sm leading-relaxed">
+                Every build receives a fixed quote after the walkthrough—no surprise hourly bills or
+                open-ended retainers.
+              </p>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-accent font-mono text-xs uppercase">30-day audit credit</span>
+              <p className="text-muted text-sm leading-relaxed">
+                Start with the $750 flat AI &amp; Workflow Audit. It is 100% credited toward any
+                build started within 30 days.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <aside className="flex flex-col gap-5 lg:col-span-5">
-          <div className="border-line bg-surface/50 flex flex-col gap-4 rounded-3xl border p-6 sm:p-7">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:col-span-5">
+          <div className="border-line bg-surface/50 flex flex-col gap-3 rounded-3xl border p-5 sm:p-6">
             <span className="text-accent font-mono text-xs uppercase">Direct contact</span>
-            <dl className="flex flex-col gap-4 text-sm">
+            <dl className="flex flex-col gap-3 text-sm">
               {site.email ? (
                 <div className="flex flex-col gap-1">
                   <dt className="text-subtle font-mono text-xs uppercase">Email</dt>
@@ -81,9 +97,9 @@ export default function ContactPage() {
             </dl>
           </div>
 
-          <div className="border-line flex flex-col gap-4 rounded-3xl border p-6 sm:p-7">
+          <div className="border-line flex flex-col gap-3 rounded-3xl border p-5 sm:p-6">
             <span className="text-subtle font-mono text-xs uppercase">What happens next</span>
-            <ol className="text-muted flex flex-col gap-3 text-[15px] leading-relaxed">
+            <ol className="text-muted flex flex-col gap-2.5 text-[15px] leading-relaxed">
               <li>
                 <span className="text-fg font-medium">1. Quick reply:</span> We pick a time for an
                 on-site walkthrough at your Murrieta/Temecula location or a short call.
@@ -101,24 +117,24 @@ export default function ContactPage() {
             </ol>
           </div>
 
-          <div className="border-line flex flex-col gap-4 rounded-3xl border p-6 sm:p-7">
+          <div className="border-line flex flex-col gap-3 rounded-3xl border p-5 sm:p-6">
             <span className="text-subtle font-mono text-xs uppercase">Service area</span>
             <p className="text-muted text-[15px] leading-relaxed">
               In-person visits available across {site.region} (virtual sessions available too):
             </p>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-1.5">
               {site.serviceArea.map((area) => (
                 <li
                   key={area}
-                  className="border-line text-fg rounded-full border px-3 py-1 font-mono text-xs"
+                  className="border-line text-fg rounded-full border px-2.5 py-1 font-mono text-xs whitespace-nowrap"
                 >
                   {area}
                 </li>
               ))}
             </ul>
-            <p className="text-subtle pt-1 text-xs">
+            <p className="text-subtle pt-1 text-xs leading-relaxed">
               Inquiries go straight to email and are not stored in a database.{" "}
-              <Link href="/privacy" className="link-u text-fg">
+              <Link href="/privacy" className="link-u text-fg whitespace-nowrap">
                 Read the privacy policy
               </Link>
               .

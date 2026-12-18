@@ -125,11 +125,11 @@ export default function AboutPage() {
               <p className="text-muted text-sm leading-relaxed">
                 Operating as a local Service-Area Business with on-site walkthroughs across:
               </p>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-1.5">
                 {site.serviceArea.map((area) => (
                   <li
                     key={area}
-                    className="border-line text-fg rounded-full border px-3 py-1 font-mono text-xs"
+                    className="border-line text-fg rounded-full border px-2.5 py-1 font-mono text-xs whitespace-nowrap"
                   >
                     {area}
                   </li>

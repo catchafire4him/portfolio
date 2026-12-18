@@ -32,14 +32,16 @@ export function ProjectCard({ project, children }: Props) {
     >
       <div
         className={`overflow-hidden ${
-          wide ? "h-[240px] md:h-auto md:w-[330px] md:shrink-0" : "h-[260px] flex-1 lg:h-auto"
+          wide ? "h-[240px] md:h-auto md:w-[350px] md:shrink-0" : "h-[260px] flex-1 lg:h-auto"
         }`}
       >
         {children}
       </div>
       <div className={`flex items-end justify-between gap-4 ${wide ? "md:flex-1" : ""}`}>
         <div className="flex flex-col gap-2">
-          <span className="text-subtle font-mono text-xs uppercase">{project.tags}</span>
+          <span className="text-subtle font-mono text-xs text-balance uppercase">
+            {project.tags}
+          </span>
           <h3
             className={`font-semibold tracking-tight ${project.span === 8 ? "text-[28px]" : "text-2xl"}`}
           >
