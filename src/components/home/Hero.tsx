@@ -35,10 +35,11 @@ export function Hero() {
 
         <p
           style={step(3)}
-          className="rise text-muted max-w-[650px] text-lg leading-relaxed sm:text-xl"
+          className="rise text-muted max-w-[660px] text-lg leading-relaxed sm:text-xl"
         >
-          I visit your business in Murrieta or Temecula, map where time gets lost, and build
-          reliable AI automation and custom software that fits how your team already works.
+          Practical AI consulting and hands-on implementation for small businesses across
+          industries. On-site walkthroughs in Murrieta &amp; Temecula or over Zoom—with transparent
+          starting anchors and fixed quotes after the walkthrough.
         </p>
 
         <div style={step(4)} className="rise flex flex-col gap-3.5 sm:flex-row">
@@ -46,14 +47,14 @@ export function Hero() {
             href="/contact"
             className="group bg-accent text-accent-ink flex h-[52px] items-center justify-center gap-2.5 rounded-full px-[26px] font-semibold transition-transform duration-300 hover:scale-[1.03]"
           >
-            Book a free walkthrough
+            Book a walkthrough
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <Link
-            href="/work"
+            href="/services"
             className="border-line-strong hover:border-subtle flex h-[52px] items-center justify-center rounded-full border px-6 transition-colors duration-300"
           >
-            See shipped work
+            View services &amp; pricing
           </Link>
         </div>
       </div>

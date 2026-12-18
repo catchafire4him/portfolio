@@ -33,10 +33,11 @@ export async function JsonLd() {
       },
     ],
     serviceType: [
-      "AI Consulting",
-      "Workflow Automation",
-      "Custom Business Software",
-      "AI Assistants",
+      "AI & Workflow Audit",
+      "Focused Automation",
+      "Unblock & Build (AI / No-Code App Consulting)",
+      "Custom Operations Systems",
+      "Monthly Care & Tuning",
     ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",

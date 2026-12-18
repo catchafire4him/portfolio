@@ -14,7 +14,7 @@ export const site = {
   title: "Chaos AI Systems — Local AI Consulting for Murrieta & Temecula",
   tagline: "Local AI Consulting · Murrieta & Temecula, CA",
   description:
-    "Practical AI consulting, workflow automation, and custom business software for small businesses in Murrieta, Temecula, and Southwest Riverside County, CA.",
+    "Practical AI consulting, workflow automation, and custom business software for small businesses across industries in Murrieta, Temecula, and Southwest Riverside County, CA.",
   location: "Murrieta & Temecula, CA",
   region: "Southwest Riverside County, CA",
   serviceArea: [

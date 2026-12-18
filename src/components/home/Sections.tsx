@@ -2,7 +2,13 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowRight } from "@/components/ui/icons";
 import { featuredProjects, moreWork, type FeaturedProject } from "@/content/projects";
-import { auditProcess, serviceOfferings } from "@/content/services";
+import {
+  auditProcess,
+  industryProof,
+  monthlyCare,
+  pricingPolicy,
+  serviceOfferings,
+} from "@/content/services";
 import { site, stats, strengths } from "@/content/site";
 import { verifiedTestimonials } from "@/content/testimonials";
 import { ContactForm } from "./ContactForm";
@@ -27,61 +33,69 @@ const container = "mx-auto max-w-[1312px] px-4 sm:px-8";
 export function ServicesSection() {
   return (
     <section id="services" className={`${container} scroll-mt-24 pt-24 pb-10 md:pt-32`}>
-      <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3.5">
-          <Eyebrow>How we help</Eyebrow>
+          <Eyebrow>Services &amp; pricing</Eyebrow>
           <h2 className="text-4xl leading-none font-semibold tracking-[-0.035em] md:text-[56px]">
-            Practical AI and automation without enterprise bloat.
+            Clear starting anchors. Fixed quotes.
           </h2>
+          <p className="text-muted max-w-[640px] text-base leading-relaxed">{pricingPolicy.body}</p>
         </div>
         <Link
           href="/services"
           className="link-u text-accent shrink-0 self-start text-sm md:self-auto"
         >
-          Explore all services →
+          Full service details →
         </Link>
       </Reveal>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {serviceOfferings.map((service, i) => (
           <Reveal
             key={service.slug}
-            delay={(i % 3) * 0.08}
-            className="border-line hover:border-line-strong flex min-h-[250px] flex-col justify-between gap-5 rounded-[20px] border p-7 transition-colors duration-300"
+            delay={(i % 2) * 0.08}
+            className="border-line bg-surface/40 hover:border-line-strong flex h-full flex-col justify-between gap-6 rounded-[20px] border p-7 transition-colors duration-300"
           >
             <div className="flex flex-col gap-3">
-              <span className="text-subtle font-mono text-xs">{service.index}</span>
-              <h3 className="text-[21px] font-semibold tracking-tight">{service.title}</h3>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-subtle font-mono text-xs">{service.index}</span>
+                <span className="text-accent font-mono text-sm font-semibold">{service.price}</span>
+              </div>
+              <h3 className="text-[22px] font-semibold tracking-tight">{service.title}</h3>
               <p className="text-muted text-[15px] leading-relaxed">{service.summary}</p>
             </div>
-            <span className="text-subtle border-line border-t pt-4 font-mono text-xs">
-              {service.timeline}
-            </span>
+            <div className="border-line flex flex-col gap-1 border-t pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <span className="text-subtle text-xs leading-relaxed">{service.priceNote}</span>
+              <span className="text-fg/80 shrink-0 font-mono text-xs">{service.timeline}</span>
+            </div>
           </Reveal>
         ))}
-
-        <Reveal delay={0.16}>
-          <Link
-            href="/services"
-            className="group border-line bg-surface/50 hover:border-accent flex h-full min-h-[250px] flex-col justify-between gap-5 rounded-[20px] border p-7 transition-colors duration-300"
-          >
-            <div className="flex flex-col gap-3">
-              <span className="text-accent font-mono text-xs uppercase">Full breakdown</span>
-              <h3 className="text-[21px] font-semibold tracking-tight">
-                Compare full scope &amp; deliverables
-              </h3>
-              <p className="text-muted text-[15px] leading-relaxed">
-                See what each engagement covers, typical timelines, and how an in-person Murrieta or
-                Temecula walkthrough works.
-              </p>
-            </div>
-            <span className="text-accent flex items-center gap-2 text-sm font-semibold">
-              View service details
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Link>
-        </Reveal>
       </div>
+
+      <Reveal
+        delay={0.12}
+        className="border-line-strong bg-surface mt-5 flex flex-col justify-between gap-5 rounded-[20px] border p-6 sm:p-7 md:flex-row md:items-center"
+      >
+        <div className="flex max-w-[740px] flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="border-accent/40 text-accent rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase">
+              {monthlyCare.badge}
+            </span>
+            <h3 className="text-lg font-semibold tracking-tight">{monthlyCare.title}</h3>
+            <span className="text-accent font-mono text-sm font-semibold">{monthlyCare.price}</span>
+          </div>
+          <p className="text-muted text-[15px] leading-relaxed">
+            {monthlyCare.summary} {monthlyCare.priceNote}.
+          </p>
+        </div>
+        <Link
+          href="/services"
+          className="group text-accent flex shrink-0 items-center gap-2 text-sm font-semibold"
+        >
+          Compare scope
+          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </Link>
+      </Reveal>
     </section>
   );
 }
@@ -91,7 +105,7 @@ export function WorkSection() {
     <section id="work" className={`${container} scroll-mt-24 pt-24 pb-10 md:pt-32`}>
       <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3.5">
-          <Eyebrow>Proof, not promises</Eyebrow>
+          <Eyebrow>Proof across industries</Eyebrow>
           <h2 className="text-4xl leading-none font-semibold tracking-[-0.035em] md:text-[56px]">
             Real systems running real operations.
           </h2>
@@ -99,6 +113,21 @@ export function WorkSection() {
         <Link href="/work" className="link-u text-accent shrink-0 self-start text-sm md:self-auto">
           All case studies →
         </Link>
+      </Reveal>
+
+      <Reveal className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {industryProof.map((item) => (
+          <div
+            key={item.industry}
+            className="border-line bg-surface/40 flex flex-col gap-1.5 rounded-2xl border p-5"
+          >
+            <span className="text-accent font-mono text-[11px] tracking-[0.06em] uppercase">
+              {item.context}
+            </span>
+            <h3 className="text-base font-semibold tracking-tight">{item.industry}</h3>
+            <p className="text-muted text-sm leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
       </Reveal>
 
       <div className="grid grid-cols-12 gap-5">

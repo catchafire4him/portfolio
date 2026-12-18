@@ -93,8 +93,10 @@ export default function ContactPage() {
                 spreadsheets, inbox, or paperwork slowing your week down.
               </li>
               <li>
-                <span className="text-fg font-medium">3. Clear options:</span> You get plainspoken
-                recommendations on what is worth automating first.
+                <span className="text-fg font-medium">3. Fixed quotes:</span> You get a 1-page
+                roadmap with your top 3 time-savers and fixed quotes for any build—no surprise
+                hourly bills. The $750 audit is 100% credited toward any build started within 30
+                days.
               </li>
             </ol>
           </div>

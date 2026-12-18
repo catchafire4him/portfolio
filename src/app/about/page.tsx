@@ -62,6 +62,12 @@ export default function AboutPage() {
               that save hours on Monday morning, never invent numbers behind your back, and fit how
               your crew and office already operate.
             </p>
+            <p>
+              That experience extends well beyond contractors—supporting small businesses across
+              industries including precision machining (my uncle&apos;s shop workflows), aquaponics
+              (a family friend&apos;s operational workflows), and paid Lovable website/app
+              consulting and build work.
+            </p>
           </div>
         </Reveal>
 

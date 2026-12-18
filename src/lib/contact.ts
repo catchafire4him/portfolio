@@ -7,11 +7,11 @@ import { z } from "zod";
 const singleLine = /^[^\p{Cc}]*$/u;
 
 export const projectTypes = [
-  "In-person AI workflow audit",
-  "Automate repetitive tasks",
-  "AI assistant / document or voice tool",
-  "Custom web or mobile app",
-  "Business website",
+  "AI & Workflow Audit ($750 flat)",
+  "Focused Automation / Quick Win ($1,500+)",
+  "Unblock & Build — Existing AI / No-Code App ($1,500+)",
+  "Custom Operations System ($4,500+)",
+  "Monthly Care & Tuning ($300/mo+)",
   "Something else",
 ] as const;
 

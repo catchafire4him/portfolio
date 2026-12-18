@@ -2,6 +2,8 @@ export type ServiceOffering = {
   slug: string;
   index: string;
   title: string;
+  price: string;
+  priceNote: string;
   summary: string;
   description: string;
   bestFor: readonly string[];
@@ -10,122 +12,169 @@ export type ServiceOffering = {
   format: string;
 };
 
+export type MonthlyCareOffering = {
+  badge: string;
+  title: string;
+  price: string;
+  priceNote: string;
+  summary: string;
+  deliverables: readonly string[];
+};
+
+export type IndustryProofItem = {
+  industry: string;
+  context: string;
+  detail: string;
+};
+
 export type ProcessStep = {
   index: string;
   title: string;
   body: string;
 };
 
+export const pricingPolicy = {
+  label: "Pricing approach",
+  headline: "Transparent starting anchors. Fixed quotes.",
+  body: "Every build gets a fixed quote after the walkthrough — no surprise hourly bills.",
+} as const;
+
 export const serviceOfferings: readonly ServiceOffering[] = [
   {
-    slug: "workflow-audit",
+    slug: "ai-workflow-audit",
     index: "01",
-    title: "In-Person AI Workflow Audit",
+    title: "AI & Workflow Audit",
+    price: "$750 flat",
+    priceNote: "100% credited toward any build started within 30 days",
     summary:
-      "Sit down at your office or shop, trace where hours are leaking, and get a plainspoken action plan.",
+      "A 60–90 minute on-site or Zoom walkthrough plus a 1-page roadmap covering your top 3 time-savers, estimated ROI, and fixed quotes.",
     description:
-      "Most small businesses do not need another software subscription—they need the tools they already pay for to stop making people copy data by hand. I visit your business in Murrieta or Temecula, watch how estimates, calls, invoices, and files actually move through the day, and hand you a ranked list of what is worth automating (and what is better left alone).",
+      "Most small businesses do not need another software subscription—they need the tools they already pay for to stop making people copy data by hand. We walk through how inquiries, quotes, scheduling, files, and invoicing actually move through your day, then rank what is worth automating first and what is better left alone.",
     bestFor: [
-      "Contractors, clinics, home service teams, and offices drowning in manual follow-ups",
+      "Small businesses across industries—shops, offices, clinics, and service teams—losing hours to manual admin",
       "Owners curious about AI who want honest build-vs-buy advice before spending money",
-      "Teams juggling spreadsheets, email threads, and disconnected scheduling tools",
+      "Teams juggling spreadsheets, email threads, and disconnected tools",
     ],
     deliverables: [
-      "On-site walkthrough in Murrieta, Temecula, or nearby cities (virtual option available)",
-      "Written bottleneck map showing where staff time and leads get lost",
-      "Prioritized build-vs-buy recommendations with clear scope and rough effort",
-      "Safety and privacy checklist so customer data never ends up in risky places",
+      "60–90 minute on-site walkthrough (Murrieta / Temecula area) or Zoom session",
+      "1-page roadmap highlighting your top 3 time-savers and estimated ROI",
+      "Fixed quotes for recommended next steps—no surprise hourly bills",
+      "100% credit toward any build started within 30 days",
     ],
-    timeline: "1 visit + written plan within 5 business days",
-    format: "In-person local visit or virtual session",
+    timeline: "60–90 min session + roadmap",
+    format: "On-site or Zoom walkthrough",
   },
   {
-    slug: "business-automation",
+    slug: "focused-automation",
     index: "02",
-    title: "Custom Business Automation & Intake Workflows",
+    title: "Focused Automation / Quick Win",
+    price: "Starting at $1,500",
+    priceNote: "Typical range $1,500–$3,500",
     summary:
-      "Connect email, web forms, calendars, CRMs, and accounting so leads and paperwork stop stalling.",
+      "One core workflow shipped in 1–2 weeks—like lead intake/auto-reply, a draft estimate/quote helper, or receipt and invoice triage.",
     description:
-      "Missed callbacks, slow quotes, and forgotten follow-ups cost real revenue every week. I build reliable server-side automations that route new inquiries, draft customer replies, sync approved estimates into jobs, and alert your team when something needs attention—with human sign-off wherever money or customers are involved.",
+      "Missed callbacks, slow quotes, and repetitive data entry quietly drain margins every week. We build one focused, reliable automation around the tools you already use, with human review wherever money or customers are involved so nothing runs blind.",
     bestFor: [
-      "Inbound leads arriving by email, web form, or phone that need fast triage",
-      "Teams re-typing the same job details between estimating, calendars, and invoicing",
-      "Owners who want alerts and audit trails instead of silent background scripts",
+      "Inbound leads arriving by email, web form, or phone that need fast intake and replies",
+      "Teams re-typing job, order, or customer details between quotes, calendars, and invoicing",
+      "Owners who want a fast, contained win before committing to a larger build",
     ],
     deliverables: [
-      "Automated intake routing, CRM/calendar syncing, and accounting handoffs",
-      "Human-in-the-loop approval steps before anything bills or emails a customer",
-      "Failure alerts and clear run logs so nothing fails quietly",
-      "Owner walkthrough and handoff documentation",
+      "One production workflow shipped (e.g., lead intake, draft quote helper, or receipt/invoice triage)",
+      "Human-in-the-loop approval steps and clear run logs so nothing fails silently",
+      "Team walkthrough and plainspoken handoff documentation",
+      "2 weeks of post-launch tweak support",
     ],
-    timeline: "1–3 weeks",
-    format: "Remote build with in-person testing & handoff",
+    timeline: "1–2 weeks",
+    format: "Fixed-quote sprint + walkthrough",
   },
   {
-    slug: "ai-document-voice-tools",
+    slug: "unblock-and-build",
     index: "03",
-    title: "AI Assistants, Document & Voice Tools",
+    title: "Unblock & Build",
+    price: "Starting at $1,500",
+    priceNote: "Existing AI / no-code app · or scoped sprint / advisory block",
     summary:
-      "Turn PDFs, plan sets, job photos, and spoken notes into clean structured work your team approves.",
+      "Stepping into your existing Lovable, Replit, Bolt, or Cursor project to advise on architecture and push it across the finish line.",
     description:
-      "Reading long PDFs, counting plan symbols, summarizing daily calls, or dictating field notes should not burn evenings. I build focused AI tools grounded in your own checklists and price books—designed so a person always reviews the result, edits stay protected, and deterministic fallbacks take over if a model is slow.",
+      "AI and no-code builders make it fast to get 70% of an app working—and frustrating to solve the last 30%. Whether you need practical guidance on architecture and options or hands-on engineering to wire up auth, databases, payments, and deployment, I step right into your existing project and help finish it cleanly.",
     bestFor: [
-      "Estimators, project managers, and office admins working from PDFs, specs, or invoices",
-      "Field crews or owners who prefer talking through notes instead of typing",
-      "Teams needing internal search or Q&A over their own SOPs and manuals",
+      "Founders or small businesses stuck mid-build in Lovable, Replit, Bolt, or Cursor",
+      "Teams needing a second set of experienced eyes on architecture, security, or tool choices",
+      "Prototypes that need real-world integrations, polish, and production deployment",
     ],
     deliverables: [
-      "Document or blueprint extraction workflow with side-by-side human review",
-      "Voice capture or dictation tools tuned to your trade and terminology",
-      "Clear AI-vs-human labeling so manual edits are never overwritten",
-      "Scoped credentials and private storage for sensitive business files",
+      "Architecture and options review on your existing codebase or AI-builder project",
+      "Hands-on bug fixes, integrations, data/auth cleanup, or deployment work",
+      "Practical next-step recommendations so you can keep momentum after handoff",
+      "Scoped sprint or advisory block with a clear fixed quote upfront",
     ],
-    timeline: "2–4 weeks",
-    format: "Scoped prototype, field test, then rollout",
+    timeline: "Scoped sprint or advisory block",
+    format: "Existing AI / no-code app",
   },
   {
-    slug: "custom-business-apps",
+    slug: "custom-operations-system",
     index: "04",
-    title: "Custom Business Web & Mobile Apps",
+    title: "Custom Operations System",
+    price: "Starting at $4,500",
+    priceNote: "Typical range $4,500–$8,500+ · 50% upfront / 50% on delivery",
     summary:
-      "Estimating, scheduling, portals, and operations software shaped around how your business actually runs.",
+      "Multi-workflow integrations or custom internal tools connecting 3–4 systems around how your business actually runs.",
     description:
-      "When off-the-shelf software forces your team into workarounds—or charges per seat for half-used modules—custom tools pay for themselves. From estimating and job tracking to mobile field apps and Stripe/QuickBooks integrations, I design, build, and deploy focused software across web, iOS, and Android.",
+      "When off-the-shelf software forces your team into daily workarounds—or charges per seat for modules nobody touches—a custom system pays for itself. From quoting and job tracking to scheduling, customer portals, and accounting handoffs, we connect your core systems with weekly working demos along the way.",
     bestFor: [
-      "Trades, service companies, and membership groups outgrowing spreadsheets",
-      "Operations needing estimates, jobs, scheduling, photos, and online payments in one place",
-      "Teams wanting one shared codebase across desktop browsers and phones",
+      "Growing operations outgrowing spreadsheets across 3–4 disconnected tools",
+      "Businesses needing estimating, tracking, scheduling, and billing in one place",
+      "Teams wanting clean ownership of a system tailored to their exact workflow",
     ],
     deliverables: [
-      "Production web app (plus optional iOS & Android builds from one codebase)",
-      "Role-based access, Stripe payments, or QuickBooks integration as needed",
-      "Versioned database migrations and staging checks before changes go live",
-      "Weekly working demos so you test real screens early",
+      "Multi-workflow integrations or custom internal web app connecting 3–4 systems",
+      "Role-based access, approvals, and dependable error handling/audit trails",
+      "Weekly working demos so your team tests real screens before final rollout",
+      "50% upfront / 50% on delivery milestone billing under a fixed quote",
     ],
-    timeline: "4–8 weeks for v1, shipped in weekly milestones",
-    format: "Weekly milestones with on-site or video reviews",
+    timeline: "4–8 weeks for v1, weekly milestones",
+    format: "Fixed quote · 50% / 50%",
+  },
+];
+
+export const monthlyCare: MonthlyCareOffering = {
+  badge: "Optional",
+  title: "Monthly Care & Tuning",
+  price: "From $300/mo",
+  priceNote: "Typical range $300–$750/mo · Month-to-month",
+  summary:
+    "Ongoing upkeep, API changes, monitoring, and minor upgrades to keep your automations and custom tools running smoothly.",
+  deliverables: [
+    "Ongoing monitoring and proactive upkeep",
+    "Handling third-party API and model updates",
+    "Minor upgrades and workflow tuning as your business evolves",
+    "Simple month-to-month terms—no long lock-in",
+  ],
+};
+
+export const industryProof: readonly IndustryProofItem[] = [
+  {
+    industry: "Electrical contracting",
+    context: "Tingler Electric",
+    detail:
+      "Family business operations across estimating, AI blueprint takeoffs, job tracking, and invoicing.",
   },
   {
-    slug: "business-websites",
-    index: "05",
-    title: "Local Business Website Modernization",
-    summary:
-      "Fast, clear websites built for local search, real inquiries, and zero third-party clutter.",
-    description:
-      "Outdated template sites lose trust before a customer ever calls. I build fast, mobile-first websites with structured local SEO for Southwest Riverside County, spam-protected contact forms that land straight in your inbox, strict security headers, and cookie-less analytics—no bloated plugins or surprise maintenance bills.",
-    bestFor: [
-      "Local service businesses replacing slow WordPress or Wix templates",
-      "Companies needing clear service pages and high-intent walkthrough/quote capture",
-      "Owners who want clean ownership of their domain, code, and leads",
-    ],
-    deliverables: [
-      "Mobile-first Next.js site tailored to your services and local cities",
-      "Server-validated contact form with spam protection and direct email delivery",
-      "LocalBusiness structured data, clean metadata, and Search Console readiness",
-      "Strict security headers and privacy-friendly, cookie-less traffic metrics",
-    ],
-    timeline: "1–3 weeks",
-    format: "Design, copy review, and launch",
+    industry: "Precision machining",
+    context: "Family machine shop",
+    detail: "Operational workflow improvements for quoting, shop coordination, and paperwork.",
+  },
+  {
+    industry: "Aquaponics",
+    context: "Specialty operations",
+    detail: "Practical workflow design for a family friend's day-to-day operational processes.",
+  },
+  {
+    industry: "Paid Lovable engagement",
+    context: "AI / no-code consulting",
+    detail:
+      "Hands-on website and app consulting and build work stepping into an active Lovable project.",
   },
 ];
 
@@ -133,16 +182,16 @@ export const auditProcess: readonly ProcessStep[] = [
   {
     index: "01",
     title: "Walkthrough",
-    body: "We meet at your shop or office in Murrieta or Temecula (or over a video call) to watch how work actually moves—from first inquiry to final invoice.",
+    body: "We meet on-site in Murrieta or Temecula (or over Zoom) to trace how work actually moves—from first inquiry to final invoice—and spot the top time-savers.",
   },
   {
     index: "02",
-    title: "Build",
-    body: "We tackle the highest-payback bottleneck first in small weekly steps, with human review checks wherever accuracy and customer trust matter.",
+    title: "Fixed Quote & Build",
+    body: "Every build gets a clear fixed quote after the walkthrough—no surprise hourly bills. We ship in small, reviewable steps with human checks where accuracy matters.",
   },
   {
     index: "03",
-    title: "Handoff & Support",
-    body: "Your team gets plainspoken training and clean ownership of what we built, with ongoing support and adjustments as the business grows.",
+    title: "Handoff & Optional Care",
+    body: "Your team gets plainspoken training and clean ownership of what we built. Add optional month-to-month Care & Tuning whenever you want ongoing upkeep.",
   },
 ];
