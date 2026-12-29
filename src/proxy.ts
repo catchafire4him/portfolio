@@ -19,9 +19,9 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      // Skip API routes, the analytics proxy, static and generated metadata files.
+      // Skip API routes, the analytics proxies, static and generated metadata files.
       source:
-        "/((?!api|ingest|_next/static|_next/image|favicon.ico|icon|apple-icon|opengraph-image|twitter-image|robots.txt|sitemap.xml|\\.well-known).*)",
+        "/((?!api|ingest|_vercel|_next/static|_next/image|favicon.ico|icon|apple-icon|opengraph-image|twitter-image|robots.txt|sitemap.xml|\\.well-known).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

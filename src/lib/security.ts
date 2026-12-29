@@ -99,7 +99,7 @@ export const cspDirectives: Directive[] = [
   {
     name: "connect-src",
     values: () => ["'self'"],
-    why: "The page can only call this site. Analytics goes through /ingest here, not a third-party domain.",
+    why: "The page can only call this site. Analytics goes through /ingest and /_vercel/insights here, not a third-party domain.",
   },
   { name: "media-src", values: () => ["'self'"], why: "Audio and video from this site only." },
   { name: "worker-src", values: () => ["'self'", "blob:"], why: "Workers from this site only." },

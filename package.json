@@ -12,6 +12,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "motion": "^13.4.6",
     "next": "16.5.3",
     "posthog-js": "^1.434.18",
