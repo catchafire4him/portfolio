@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackedPhoneLink } from "@/components/analytics/TrackedLink";
 import { ContactForm } from "@/components/home/ContactForm";
 import { site } from "@/content/site";
 
@@ -80,9 +81,13 @@ export default function ContactPage() {
                 <div className="flex flex-col gap-1">
                   <dt className="text-subtle font-mono text-xs uppercase">Phone</dt>
                   <dd>
-                    <a href={telHref} className="link-u text-fg text-base">
+                    <TrackedPhoneLink
+                      href={telHref}
+                      location="contact_page_direct"
+                      className="link-u text-fg text-base"
+                    >
                       {site.phone}
-                    </a>
+                    </TrackedPhoneLink>
                   </dd>
                 </div>
               ) : null}

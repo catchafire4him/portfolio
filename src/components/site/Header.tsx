@@ -7,6 +7,7 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { Menu, X } from "@/components/ui/icons";
 import { site } from "@/content/site";
+import { captureEvent } from "@/lib/analytics";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -77,6 +78,13 @@ export function Header() {
           </span>
           <Link
             href="/contact"
+            onClick={() =>
+              captureEvent("cta_click", {
+                label: "Book a Walkthrough",
+                destination: "/contact",
+                location: "header_desktop",
+              })
+            }
             className="bg-fg text-bg hidden h-10 items-center rounded-full px-[18px] text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] sm:flex"
           >
             Book a Walkthrough
@@ -122,7 +130,14 @@ export function Header() {
             </span>
             <Link
               href="/contact"
-              onClick={() => setOpenPath(null)}
+              onClick={() => {
+                captureEvent("cta_click", {
+                  label: "Book a Walkthrough",
+                  destination: "/contact",
+                  location: "header_mobile",
+                });
+                setOpenPath(null);
+              }}
               className="bg-accent text-accent-ink flex h-11 w-full items-center justify-center rounded-full text-sm font-semibold"
             >
               Book a Walkthrough

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TrackedCtaLink } from "@/components/analytics/TrackedLink";
 import { site } from "@/content/site";
 import { ArrowRight } from "@/components/ui/icons";
 
@@ -43,19 +43,23 @@ export function Hero() {
         </p>
 
         <div style={step(4)} className="rise flex flex-col gap-3.5 sm:flex-row">
-          <Link
+          <TrackedCtaLink
             href="/contact"
+            label="Book a walkthrough"
+            location="hero_primary"
             className="group bg-accent text-accent-ink flex h-[52px] items-center justify-center gap-2.5 rounded-full px-[26px] font-semibold transition-transform duration-300 hover:scale-[1.03]"
           >
             Book a walkthrough
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
-          <Link
+          </TrackedCtaLink>
+          <TrackedCtaLink
             href="/services"
+            label="View services & pricing"
+            location="hero_secondary"
             className="border-line-strong hover:border-subtle flex h-[52px] items-center justify-center rounded-full border px-6 transition-colors duration-300"
           >
             View services &amp; pricing
-          </Link>
+          </TrackedCtaLink>
         </div>
       </div>
 

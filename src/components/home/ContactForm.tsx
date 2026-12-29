@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { captureEvent } from "@/lib/analytics";
 import { contactSchema, projectTypes } from "@/lib/contact";
 import { ArrowRight, Check, ChevronDown } from "@/components/ui/icons";
 
@@ -51,6 +52,9 @@ export function ContactForm({ email }: { email: string | null }) {
         body: JSON.stringify(payload),
       });
       if (res.ok) {
+        captureEvent("contact_submit", {
+          inquiry_tier: payload.projectType || undefined,
+        });
         setStatus({ kind: "sent" });
         return;
       }

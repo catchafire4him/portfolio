@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackedCtaLink } from "@/components/analytics/TrackedLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { site } from "@/content/site";
@@ -190,13 +191,15 @@ export default function AboutPage() {
             County cities.
           </p>
         </div>
-        <Link
+        <TrackedCtaLink
           href="/contact"
+          label="Book a Walkthrough"
+          location="about_footer"
           className="group bg-accent text-accent-ink flex h-[52px] shrink-0 items-center gap-2.5 rounded-full px-7 font-semibold transition-transform duration-300 hover:scale-[1.03]"
         >
           Book a Walkthrough
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
+        </TrackedCtaLink>
       </Reveal>
     </article>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackedCtaLink } from "@/components/analytics/TrackedLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import {
@@ -51,13 +52,15 @@ export default function ServicesPage() {
           className="rise flex flex-col gap-3.5 pt-2 sm:flex-row"
           style={{ animationDelay: "0.24s" }}
         >
-          <Link
+          <TrackedCtaLink
             href="/contact"
+            label="Book a Walkthrough"
+            location="services_hero"
             className="group bg-accent text-accent-ink flex h-[52px] items-center justify-center gap-2.5 rounded-full px-[26px] font-semibold transition-transform duration-300 hover:scale-[1.03]"
           >
             Book a Walkthrough
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          </TrackedCtaLink>
           <Link
             href="/work"
             className="border-line-strong hover:border-subtle flex h-[52px] items-center justify-center rounded-full border px-6 transition-colors duration-300"
@@ -264,13 +267,15 @@ export default function ServicesPage() {
             quotes—no surprise hourly bills.
           </p>
         </div>
-        <Link
+        <TrackedCtaLink
           href="/contact"
+          label="Request a Walkthrough"
+          location="services_footer"
           className="group bg-accent text-accent-ink flex h-[52px] w-full shrink-0 items-center justify-center gap-2.5 rounded-full px-7 font-semibold transition-transform duration-300 hover:scale-[1.03] sm:w-auto"
         >
           Request a Walkthrough
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
+        </TrackedCtaLink>
       </Reveal>
     </article>
   );

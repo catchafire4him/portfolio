@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TrackedCtaLink, TrackedPhoneLink } from "@/components/analytics/TrackedLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowRight } from "@/components/ui/icons";
 import { featuredProjects, moreWork, type FeaturedProject } from "@/content/projects";
@@ -41,12 +42,14 @@ export function ServicesSection() {
           </h2>
           <p className="text-muted max-w-[640px] text-base leading-relaxed">{pricingPolicy.body}</p>
         </div>
-        <Link
+        <TrackedCtaLink
           href="/services"
+          label="Full service details"
+          location="home_services_header"
           className="link-u text-accent shrink-0 self-start text-sm md:self-auto"
         >
           Full service details →
-        </Link>
+        </TrackedCtaLink>
       </Reveal>
 
       <div className="grid gap-5 md:grid-cols-2">
@@ -88,13 +91,15 @@ export function ServicesSection() {
             {monthlyCare.summary} {monthlyCare.priceNote}.
           </p>
         </div>
-        <Link
+        <TrackedCtaLink
           href="/services"
+          label="Compare scope"
+          location="home_monthly_care"
           className="group text-accent flex shrink-0 items-center gap-2 text-sm font-semibold"
         >
           Compare scope
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
+        </TrackedCtaLink>
       </Reveal>
     </section>
   );
@@ -303,9 +308,13 @@ export function ContactSection() {
           ) : null}
           {site.phone && telHref ? (
             <>
-              <a href={telHref} className="link-u text-fg">
+              <TrackedPhoneLink
+                href={telHref}
+                location="home_contact_section"
+                className="link-u text-fg"
+              >
                 {site.phone}
-              </a>
+              </TrackedPhoneLink>
               <span>·</span>
             </>
           ) : null}
